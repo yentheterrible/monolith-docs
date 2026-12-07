@@ -1,0 +1,26 @@
+name: Recover V6 from existing deployment
+on:
+  push:
+    branches: [main]
+    paths: ['migration/**', '.github/workflows/recover-v6.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: documentation-import
+  cancel-in-progress: false
+jobs:
+  import:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Retrieve and verify existing static assets
+        run: python3 migration/recover.py
+      - name: Commit verified website
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public
+          git commit -m "Import verified Monolith V6 website"
+          git push origin HEAD:main
