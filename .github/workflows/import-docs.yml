@@ -1,0 +1,51 @@
+name: Import documentation bundle
+on:
+  push:
+    branches: [main]
+    paths: [monolith-docs-github-ready.zip]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: documentation-import
+  cancel-in-progress: false
+jobs:
+  import:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate and extract static site
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path, PurePosixPath
+          from zipfile import ZipFile
+          import shutil, tempfile
+          archive = Path("monolith-docs-github-ready.zip")
+          with tempfile.TemporaryDirectory() as tmp, ZipFile(archive) as z:
+              root = Path(tmp)
+              files = [i for i in z.infolist() if not i.is_dir() and i.filename.startswith("public/")]
+              if sum(i.file_size for i in files) > 50_000_000:
+                  raise ValueError("Site exceeds import size limit")
+              for i in files:
+                  p = PurePosixPath(i.filename)
+                  if ".." in p.parts or p.is_absolute() or "\\" in i.filename:
+                      raise ValueError("Invalid archive path")
+                  target = root.joinpath(*p.parts)
+                  target.parent.mkdir(parents=True, exist_ok=True)
+                  target.write_bytes(z.read(i))
+              for required in ("public/index.html", "public/docs/index.html", "public/assets/site.js", "public/assets/style.css"):
+                  if not (root / required).is_file():
+                      raise ValueError("Missing " + required)
+              if Path("public").exists():
+                  shutil.rmtree("public")
+              shutil.copytree(root / "public", "public")
+          PY
+      - name: Commit unpacked documentation
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A public
+          git diff --cached --quiet && exit 0
+          git commit -m "Import Monolith documentation bundle"
+          git push origin HEAD:main
