@@ -29,3 +29,4 @@ html{background:var(--bg);min-height:100%}body{min-height:100vh}
 /* Only long code samples collapse; headings and all prose stay in normal document flow. */
 .code-preview-toggle{display:none;line-height:1.4;color:var(--editor-text);background:var(--editor-head);border:0;border-top:1px solid var(--editor-line);width:100%;min-height:44px;cursor:pointer;padding:10px 14px;text-align:center;font-family:inherit;font-weight:500;font-size:13px}.code-preview-toggle[hidden]{display:none!important}.code-preview-toggle:focus-visible{outline:2px solid var(--editor-gutter);outline-offset:-3px}
 @media(max-width:760px){.code.is-code-collapsed pre{max-height:192px;overflow-y:hidden;mask-image:linear-gradient(to bottom,#000 80%,transparent 100%)}.code-preview-toggle:not([hidden]){display:block}}
+.shot a{display:block;cursor:zoom-in}.shot figcaption{font-size:12px;line-height:1.5}
