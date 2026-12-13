@@ -1,17 +1,37 @@
-# Monolith documentation
+# Monolith / Documentation
 
-Source for the Monolith documentation site, hosted on Cloudflare Workers.
+Source for the documentation website of [Monolith](https://github.com/yentheterrible/monolith), a component-based Luau interface framework.
 
-The V6 website is stored in `public/`. Edit the HTML, CSS, JavaScript and assets there; pushes to `main` trigger the connected Cloudflare Workers build.
+**[Live documentation](https://monolith.yentheterrible.workers.dev/docs/)** · [Library source](https://github.com/yentheterrible/monolith) · [Gallery](https://monolith.yentheterrible.workers.dev/docs/gallery/)
+
+## Structure
+
+| Path | Purpose |
+| :--- | :--- |
+| `public/` | Static HTML, CSS, JavaScript and website assets. |
+| `migration/` | Migration materials. |
+| `wrangler.jsonc` | Cloudflare Workers static asset configuration. |
+
+## Local development
+
+With Node.js installed, run from the repository root:
+
+```sh
+npx wrangler dev
+```
+
+Edit files in `public/`. The site is served as static assets; no separate application server or build step is required.
 
 ## Deployment
 
-- Worker: `monolith`
-- Production branch: `main`
-- Root directory: `/`
-- Build command: none
-- Deploy command: `npx wrangler deploy`
+Production uses Cloudflare Workers with the following configuration:
 
-The Wrangler configuration serves `public/` as static assets without a server script.
+| Setting | Value |
+| :--- | :--- |
+| Worker | `monolith` |
+| Production branch | `main` |
+| Root | `/` |
+| Build command | None |
+| Deploy command | `npx wrangler deploy` |
 
-Live documentation: https://monolith.yentheterrible.workers.dev/docs/
+Pushes to `main` trigger the connected deployment. Keep examples and API references synchronized with the library, and verify links and responsive layouts before publishing changes.
