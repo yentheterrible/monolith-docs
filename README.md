@@ -25,4 +25,4 @@ The checker covers local HTML links, asset references, fragment IDs and search r
 
 Cloudflare Workers serves the static files in `public/` using [wrangler.jsonc](wrangler.jsonc). There is no build step.
 
-The connected deployment uses `main` and runs `npx wrangler deploy`. The API reference records its source snapshot; the development notes link to newer verification results.
+The connected deployment uses `main` and runs `npx wrangler deploy`. The installation examples follow the library's `main` branch. The API reference records its source snapshot; the development notes link to newer verification results.
