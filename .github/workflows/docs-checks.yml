@@ -1,0 +1,14 @@
+name: Documentation checks
+on:
+  push:
+    paths: ['public/**', 'tools/check-links.py', '.github/workflows/docs-checks.yml']
+  pull_request:
+    paths: ['public/**', 'tools/check-links.py', '.github/workflows/docs-checks.yml']
+permissions:
+  contents: read
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/check-links.py

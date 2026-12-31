@@ -12,8 +12,16 @@ From the repo root, with Node.js installed:
 npx wrangler dev
 ```
 
+## Check links
+
+```sh
+python3 tools/check-links.py
+```
+
+The checker covers local HTML links, asset references, fragment IDs and search result URLs. External sites and browser behavior are not checked.
+
 ## Deployment
 
 Cloudflare Workers serves the static files in `public/` using [wrangler.jsonc](wrangler.jsonc). There is no build step.
 
-The connected deployment uses `main` and runs `npx wrangler deploy`. Keep the documentation in sync with the library.
+The connected deployment uses `main` and runs `npx wrangler deploy`. The API reference records its source snapshot; the development notes link to newer verification results.
