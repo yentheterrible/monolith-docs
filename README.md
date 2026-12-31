@@ -16,6 +16,7 @@ npx wrangler dev
 
 ```sh
 python3 tools/check-links.py
+python3 -m unittest discover -s tests
 ```
 
 The checker covers local HTML links, asset references, fragment IDs and search result URLs. External sites and browser behavior are not checked.
